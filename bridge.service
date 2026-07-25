@@ -1,0 +1,19 @@
+[Unit]
+Description=Telegram Bridge for Server Management
+After=network.target zerotier-one.service
+Wants=zerotier-one.service
+
+[Service]
+Type=simple
+User=srv
+Group=srv
+WorkingDirectory=/home/srv/bridge
+EnvironmentFile=/home/srv/bridge/.env
+ExecStart=/usr/bin/python3 /home/srv/bridge/bridge.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
